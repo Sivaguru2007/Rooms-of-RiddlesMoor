@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Logic Lab — Deduction Challenge</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <!-- Start Screen -->
+    <section id="start-screen" class="screen active">
+      <div class="card start-card">
+        <h1 class="logo">Rooms of RiddleMoor</h1>
+        <p class="tagline">Solve puzzles. Deduce. Win.</p>
+
+        <div class="controls">
+          <label for="difficulty">Difficulty</label>
+          <select id="difficulty">
+            <option value="easy" style="color: black;">Easy</option>
+            <option value="medium" selected style="color: black;">Medium</option>
+            <option value="hard"style="color: black;">Hard</option>
+          </select>
+          <label for="count">Questions</label>
+          <input id="count" type="number" min="3" max="12" value="7" />
+
+          <button id="start-btn" class="btn primary">Start Game</button>
+        </div>
+
+        <div class="meta">
+          <div>High Score: <span id="highscore">0</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Game Screen -->
+    <section id="game-screen" class="screen">
+      <header class="topbar">
+        <div class="status">
+          <div>Score: <span id="score">0</span></div>
+          <div>Lives: <span id="lives">3</span></div>
+        </div>
+
+        <div class="timer-wrap">
+          <div id="timer">20</div>
+          <div class="progress">
+            <div id="timer-bar"></div>
+          </div>
+        </div>
+      </header>
+
+      <div class="game-area card">
+        <div id="q-index" class="q-index">Question 1</div>
+        <div id="question" class="question">Question text</div>
+
+        <div class="options">
+          <button class="option btn" data-index="0"></button>
+          <button class="option btn" data-index="1"></button>
+          <button class="option btn" data-index="2"></button>
+        </div>
+
+        <div class="footer-controls">
+          <div id="feedback" class="feedback"></div>
+          <button id="skip-btn" class="btn">Skip (-2)</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Result Screen -->
+    <section id="result-screen" class="screen">
+      <div class="card result-card">
+        <h2 id="result-title">Victory!</h2>
+        <p id="result-text">You cleared the challenge.</p>
+        <div class="result-stats">
+          <div>Score: <span id="final-score">0</span></div>
+          <div>Correct: <span id="correct-count">0</span></div>
+          <div>Wrong: <span id="wrong-count">0</span></div>
+        </div>
+
+        <div class="result-actions">
+          <button id="play-again" class="btn primary">Play Again</button>
+          <button id="to-menu" class="btn">Main Menu</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
